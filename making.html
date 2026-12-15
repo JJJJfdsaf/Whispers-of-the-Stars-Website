@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Making Of — Whispers of the Stars</title>
+  <meta name="description" content="How Whispers of the Stars was made: the redesign after feedback, the Arduino glove, the cardboard cabinet and the code behind the game.">
+  <link rel="icon" type="image/png" href="images/stars/hope.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="images/stars/hope.png" alt="" width="34" height="34">Whispers of the Stars</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="villagers.html">The Visitors</a></li>
+          <li><a href="making.html" aria-current="page">Making Of</a></li>
+          <li><a class="btn btn--candle" href="game/index.html">Play</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head" aria-labelledby="page-title">
+      <div class="wrap">
+        <h1 id="page-title">Making the game</h1>
+        <p class="lead">The first version of this project had players tilt their hand to catch stars in a basket, and each star turned into a tarot card. It worked, but it didn't mean much. This version keeps the glove and the stars, and asks a different question: who are the stars for?</p>
+      </div>
+    </section>
+
+    <!-- Feedback -> changes -->
+    <section class="band band--paper" aria-labelledby="feedback-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="feedback-title">From feedback to redesign</h2>
+          <p>Every major change in version two answers a note from the first critique.</p>
+        </div>
+        <table class="compare">
+          <thead><tr><th scope="col">Feedback on version one</th><th scope="col">What changed</th></tr></thead>
+          <tbody>
+            <tr><td data-l="Feedback">Catching stars in a basket doesn't fit the world.</td><td data-l="What changed">The basket became a crescent charm that the witch moves with her own hand.</td></tr>
+            <tr><td data-l="Feedback">Not enough content; the gameplay has no story behind it.</td><td data-l="What changed">Five villagers with their own stories. Every pair of stars gives a reading written for that person: 64 per villager, 320 in total.</td></tr>
+            <tr><td data-l="Feedback">The interface looks like an AI-generated template.</td><td data-l="What changed">The interface lives inside the world: dialogue on scraps of paper, readings in the witch's journal, settings on a workbench. No pop-up panels during play.</td></tr>
+            <tr><td data-l="Feedback">It should be a fullscreen game.</td><td data-l="What changed">The game is drawn on a fixed 1280 × 720 stage and scaled to fit any screen at 16:9. Press F for fullscreen.</td></tr>
+            <tr><td data-l="Feedback">It needs sound effects and background music.</td><td data-l="What changed">Music, forest wind, crickets, the fire, knocks and footsteps are all synthesized live in the browser with the Web Audio API.</td></tr>
+            <tr><td data-l="Feedback">The physical interaction should connect to the theme.</td><td data-l="What changed">Tilting guides the charm and pinching casts the spell. The gesture is the magic, not a remote control.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Glove -->
+    <section class="band" aria-labelledby="glove-title">
+      <div class="wrap split">
+        <div class="wiring">
+          <svg viewBox="0 0 560 380" role="img" aria-labelledby="wire-title">
+            <title id="wire-title">Wiring: copper tape on the index finger goes to pin D2, copper tape on the thumb goes to GND, and the board connects to the laptop by USB.</title>
+            <!-- board -->
+            <rect x="40" y="120" width="170" height="120" rx="8" fill="#2e7f8a" stroke="#ebe0cb" stroke-width="2"/>
+            <rect x="12" y="160" width="34" height="40" rx="4" fill="#c9cbd1" stroke="#ebe0cb" stroke-width="2"/>
+            <text x="125" y="170" text-anchor="middle" fill="#ebe0cb" font-size="17" font-family="Georgia, serif">Arduino</text>
+            <text x="125" y="192" text-anchor="middle" fill="#ebe0cb" font-size="17" font-family="Georgia, serif">Nano 33 IoT</text>
+            <text x="110" y="212" text-anchor="middle" fill="#c5a9ce" font-size="13" font-family="Georgia, serif">LSM6DS3 tilt sensor</text>
+            <circle cx="190" cy="140" r="6" fill="#f2c278"/><text x="176" y="145" text-anchor="end" fill="#f2c278" font-size="15" font-family="Georgia, serif">D2</text>
+            <circle cx="190" cy="230" r="6" fill="#c5a9ce"/><text x="176" y="235" text-anchor="end" fill="#c5a9ce" font-size="15" font-family="Georgia, serif">GND</text>
+            <!-- usb -->
+            <path d="M12 180 C -20 180, -20 300, 60 320 L 120 330" fill="none" stroke="#9179a5" stroke-width="4"/>
+            <text x="128" y="336" fill="#c5a9ce" font-size="15" font-family="Georgia, serif">USB to laptop (9600 baud)</text>
+            <!-- wires -->
+            <path d="M196 140 C 300 140, 320 80, 400 80" fill="none" stroke="#f2c278" stroke-width="4"/>
+            <path d="M196 230 C 300 230, 320 250, 400 250" fill="none" stroke="#c5a9ce" stroke-width="4"/>
+            <!-- fingers -->
+            <rect x="400" y="50" width="130" height="60" rx="30" fill="#e2b897"/>
+            <rect x="404" y="62" width="44" height="36" rx="4" fill="#d9993f" stroke="#7a5440"/>
+            <text x="465" y="133" text-anchor="middle" fill="#ebe0cb" font-size="15" font-family="Georgia, serif">index finger</text>
+            <rect x="400" y="220" width="110" height="60" rx="30" fill="#e2b897"/>
+            <rect x="404" y="232" width="44" height="36" rx="4" fill="#d9993f" stroke="#7a5440"/>
+            <text x="455" y="303" text-anchor="middle" fill="#ebe0cb" font-size="15" font-family="Georgia, serif">thumb</text>
+            <text x="470" y="175" text-anchor="middle" fill="#f2c278" font-size="15" font-family="Georgia, serif">copper tape</text>
+            <text x="470" y="195" text-anchor="middle" fill="#f2c278" font-size="15" font-family="Georgia, serif">touch = 1</text>
+          </svg>
+        </div>
+        <div>
+          <h2 id="glove-title">The glove</h2>
+          <p>An Arduino Nano 33 IoT is sewn onto the back of the glove. Its built-in accelerometer measures how far the hand is tilted. Copper tape on the index finger is wired to pin D2 and copper tape on the thumb to GND, so pinching the two together closes the circuit.</p>
+          <p>Fifty times a second the board sends one line over USB:</p>
+          <p><span class="data-line">0.325,0</span></p>
+          <ul class="checklist">
+            <li>The first number is the tilt. The game calibrates a flat hand, smooths the value and keeps the charm on screen.</li>
+            <li>The second number is the pinch: 1 when the fingers touch.</li>
+            <li>A pinch only counts when it changes from 0 to 1, so holding your fingers together never skips through the story.</li>
+            <li>If the cable comes out, the game says so and switches to mouse and keyboard.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cabinet -->
+    <section class="band band--paper" aria-labelledby="cabinet-title">
+      <div class="wrap split split--reverse">
+        <div>
+          <h2 id="cabinet-title">The cabinet</h2>
+          <p class="lead">A cardboard arcade cabinet turns a 13-inch MacBook Air into the witch's table.</p>
+          <p>The laptop sits inside with its screen tilted back 10°, right behind a front panel. The window in that panel is cut to the game's 16:9 picture, 28.4 × 15.8 cm, so the screen's edges, the black bars and the camera notch all disappear. A deck over the keyboard flips up for setup, and a slot on the left side lets the glove cable in.</p>
+          <p>The outside is wrapped in lilac paper and the screen frame in violet, the same purples as the game.</p>
+        </div>
+        <figure>
+          <img src="images/cabinet.jpg" alt="The finished lilac cabinet: a marquee on top, the game's prologue page showing through the violet screen window, and a gloved hand on the deck." width="1000" height="1318" loading="lazy">
+          <figcaption>The finished cabinet: marquee on top, the screen behind its window, the glove on the deck.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Tech -->
+    <section class="band" aria-labelledby="tech-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="tech-title">Under the hood</h2>
+          <p>Everything you see and hear is made in code. There are no image or audio files in the game.</p>
+        </div>
+        <div class="tech">
+          <article><h3>p5.js</h3><p>The whole game is one p5.js sketch organized into game states: title, prologue, tutorial, visit, stars, journal, reaction and ending.</p></article>
+          <article><h3>Web Serial</h3><p>Chrome reads the glove straight from the USB port. No extra software, just a Connect button in the settings.</p></article>
+          <article><h3>Web Audio</h3><p>Harp, celesta and soft piano sounds are built from oscillators. Each star has its own pitch, and your two stars play as a chord.</p></article>
+          <article><h3>Hand-drawn in code</h3><p>Every villager, the cottage and the forest are drawn with p5 shapes. Villagers blink, breathe and react with six expressions.</p></article>
+          <article><h3>Pre-written story</h3><p>All dialogue is written ahead of time and stored as data. Readings are assembled from text written for each villager and star. No AI runs in the game.</p></article>
+          <article><h3>Any screen</h3><p>The game is drawn at 1280 × 720 and scaled to fit, so it keeps its 16:9 shape on a laptop, a projector or the cabinet.</p></article>
+        </div>
+        <figure class="expressions">
+          <img src="images/mara-expressions.png" alt="Mara drawn six times: calm, nervous, hopeful, sad, relieved and disappointed." width="1600" height="424" loading="lazy">
+          <figcaption>Mara's six expressions: calm, nervous, hopeful, sad, relieved and disappointed.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Credits -->
+    <section class="band band--paper" aria-labelledby="credits-title">
+      <div class="wrap split split--top">
+        <div>
+          <h2 id="credits-title">Tools and credits</h2>
+          <p>Game: p5.js 1.9.4, the Arduino_LSM6DS3 library and the p5.webserial library. Fonts: Cormorant Garamond and Crimson Pro from Google Fonts. Coding agent: Claude Code. Every prompt is recorded in <code>PROMPT_LOG.md</code> and every finished feature in <code>FEATURES.md</code>.</p>
+          <p>This website uses only HTML, CSS Grid, Flexbox and a little JavaScript. The screenshots and character pictures are taken straight from the game.</p>
+        </div>
+        <div>
+          <h2>Try it</h2>
+          <p>Open the game in Chrome on a computer. Without a glove, use the mouse or the arrow keys to move and Space or a click to confirm. Press S for settings and F for fullscreen.</p>
+          <a class="btn btn--ink" href="game/index.html">Play in your browser</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <a class="brand" href="index.html"><img src="images/stars/hope.png" alt="" width="34" height="34">Whispers of the Stars</a>
+        <p>A Creative Coding final project, 2026. Made with p5.js and an Arduino Nano 33 IoT. The game runs in Chrome; the glove connects over USB.</p>
+      </div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="villagers.html">The Visitors</a></li>
+        <li><a href="making.html">Making Of</a></li>
+        <li><a href="game/index.html">Play</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/site.js"></script>
+</body>
+</html>

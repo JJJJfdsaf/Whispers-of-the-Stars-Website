@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Whispers of the Stars — a fortune-telling game about listening</title>
+  <meta name="description" content="Whispers of the Stars is a cozy narrative game made with p5.js and an Arduino glove. Listen to five villagers, catch falling stars, and read them a fortune.">
+  <link rel="icon" type="image/png" href="images/stars/hope.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="images/stars/hope.png" alt="" width="34" height="34">Whispers of the Stars</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="villagers.html">The Visitors</a></li>
+          <li><a href="making.html">Making Of</a></li>
+          <li><a class="btn btn--candle" href="game/index.html">Play</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <p class="hero__cn" lang="zh">星语女巫</p>
+        <h1 id="hero-title">Whispers of the Stars</h1>
+        <p class="lead">You're the witch in the cottage at the edge of the pines. Tonight five villagers knock on your door with something they can't figure out alone. Listen, catch the stars that answer them, and see how they leave.</p>
+        <div class="btn-row">
+          <a class="btn btn--candle" href="game/index.html">Play in your browser</a>
+          <a class="btn btn--ghost" href="villagers.html">Meet the visitors</a>
+        </div>
+        <dl class="facts">
+          <div><dt>Playtime</dt><dd>5–10 minutes</dd></div>
+          <div><dt>Controls</dt><dd>Glove or mouse</dd></div>
+          <div><dt>Built with</dt><dd>p5.js + Arduino</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- How a night works -->
+    <section class="band band--paper" aria-labelledby="night-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="night-title">One night at the cottage</h2>
+          <p>There's no score, no timer and no game over. The game is about listening to someone and choosing what to say back.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <figure><img src="images/step-listen.jpg" alt="Elias, a young man in a travel cloak, sits across the witch's table. His words appear on a scrap of paper." width="1920" height="1080" loading="lazy"></figure>
+            <h3><span>I.</span> Someone knocks</h3>
+            <p>Each visitor sits down across your table and tells you what's going on, in their own words. The dialogue waits for you, so read at your own pace.</p>
+          </article>
+          <article class="step">
+            <figure><img src="images/step-stars.jpg" alt="The night sky above the forest. Labelled stars fall toward a golden crescent charm." width="1920" height="1080" loading="lazy"></figure>
+            <h3><span>II.</span> Catch two stars</h3>
+            <p>Outside, eight kinds of stars drift down over the forest. Tilt your hand to move the crescent charm. Your first star is the Insight, your second is the Guidance.</p>
+          </article>
+          <article class="step">
+            <figure><img src="images/step-journal.jpg" alt="The witch's journal open to Rowan's page, with two stars on the left and the reading on the right." width="1920" height="1080" loading="lazy"></figure>
+            <h3><span>III.</span> Write the reading</h3>
+            <p>Your journal turns the two stars into a reading written for that one person. Change means something different to a grieving gardener than to a restless 19-year-old.</p>
+          </article>
+          <article class="step">
+            <figure><img src="images/step-react.jpg" alt="Rowan, an old gardener with a white beard, smiles at the table after his reading." width="1920" height="1080" loading="lazy"></figure>
+            <h3><span>IV.</span> Watch how they leave</h3>
+            <p>They answer what you told them. Some leave lighter, some go home to think, some feel like you didn't really hear them. Then the next knock comes.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Eight stars -->
+    <section class="band" aria-labelledby="stars-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="stars-title">Eight kinds of stars</h2>
+          <p>None of them is right or wrong. Each one is a different thing a person might need to hear, with its own colour, symbol and note.</p>
+        </div>
+        <div class="stars">
+          <button class="star-card" type="button" data-freq="293.66" style="--star:#E09F67"><img src="images/stars/courage.png" alt="" width="64" height="64"><strong>Courage</strong><span class="meaning">Doing the scary thing anyway</span><span class="note">Note D4</span></button>
+          <button class="star-card" type="button" data-freq="349.23" style="--star:#E8D08B"><img src="images/stars/hope.png" alt="" width="64" height="64"><strong>Hope</strong><span class="meaning">Believing things can still get better</span><span class="note">Note F4</span></button>
+          <button class="star-card" type="button" data-freq="392" style="--star:#D98EA5"><img src="images/stars/change.png" alt="" width="64" height="64"><strong>Change</strong><span class="meaning">Letting something new start</span><span class="note">Note G4</span></button>
+          <button class="star-card" type="button" data-freq="440" style="--star:#9CB4D9"><img src="images/stars/reflection.png" alt="" width="64" height="64"><strong>Reflection</strong><span class="meaning">Being honest with yourself</span><span class="note">Note A4</span></button>
+          <button class="star-card" type="button" data-freq="523.25" style="--star:#D4A5C9"><img src="images/stars/connection.png" alt="" width="64" height="64"><strong>Connection</strong><span class="meaning">Reaching out to someone</span><span class="note">Note C5</span></button>
+          <button class="star-card" type="button" data-freq="587.33" style="--star:#9CC2B0"><img src="images/stars/balance.png" alt="" width="64" height="64"><strong>Balance</strong><span class="meaning">Caring for others and for yourself</span><span class="note">Note D5</span></button>
+          <button class="star-card" type="button" data-freq="659.25" style="--star:#C9B8DC"><img src="images/stars/acceptance.png" alt="" width="64" height="64"><strong>Acceptance</strong><span class="meaning">Making peace with what you can't change</span><span class="note">Note E5</span></button>
+          <button class="star-card" type="button" data-freq="880" style="--star:#B4A3CF"><img src="images/stars/patience.png" alt="" width="64" height="64"><strong>Patience</strong><span class="meaning">Giving it more time</span><span class="note">Note A5</span></button>
+        </div>
+        <p class="stars-hint">Tap a star to hear its note. In the game, your two stars play together as a chord.</p>
+      </div>
+    </section>
+
+    <!-- Glove + cabinet -->
+    <section class="band band--paper" aria-labelledby="glove-title">
+      <div class="wrap split">
+        <div>
+          <h2 id="glove-title">Played with your hand</h2>
+          <p class="lead">The game runs inside a cardboard cabinet and is played with a glove. Tilt your palm to guide the charm across the sky. Touch your thumb and index finger together to cast, open the door, or turn the page.</p>
+          <div class="stats">
+            <div><strong>5</strong><span>visitors with full stories</span></div>
+            <div><strong>8</strong><span>kinds of stars</span></div>
+            <div><strong>320</strong><span>possible readings</span></div>
+            <div><strong>0</strong><span>audio files: all sound is generated</span></div>
+          </div>
+          <a class="btn btn--ink" href="making.html">See how it was made</a>
+        </div>
+        <figure>
+          <img src="images/cabinet.jpg" alt="A lilac cardboard cabinet with the game showing through a window in its front panel, and a hand in a knitted glove resting on the deck." width="1000" height="1318" loading="lazy">
+          <figcaption>The finished cabinet, with the glove resting on the deck.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Ending -->
+    <section class="band band--plum" aria-labelledby="end-title">
+      <div class="wrap split split--reverse">
+        <div>
+          <h2 id="end-title">The last star is yours</h2>
+          <p class="lead">After the fifth visitor, the sky starts to turn grey. You've read the stars for everyone tonight and never once asked them about yourself. Before the sun comes up, you go outside and catch one more.</p>
+          <a class="btn btn--candle" href="game/index.html">Start the night</a>
+        </div>
+        <figure>
+          <img src="images/ending.jpg" alt="The journal at dawn: a list of the five visitors on the left and the witch's own reading, The Candle Can Go Out, on the right." width="1920" height="1080" loading="lazy">
+          <figcaption>One of eight endings, written for the witch herself.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <a class="brand" href="index.html"><img src="images/stars/hope.png" alt="" width="34" height="34">Whispers of the Stars</a>
+        <p>A Creative Coding final project, 2026. Made with p5.js and an Arduino Nano 33 IoT. The game runs in Chrome; the glove connects over USB.</p>
+      </div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="villagers.html">The Visitors</a></li>
+        <li><a href="making.html">Making Of</a></li>
+        <li><a href="game/index.html">Play</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/site.js"></script>
+</body>
+</html>
